@@ -1,0 +1,373 @@
+<!--
+  Интерактивная гирлянда «37 стихуёв» для анонса «Зимние загадки».
+  Фрагмент для вставки в существующий сайт, изолирован под .wr-garland-block.
+  Шрифты (Comfortaa, Montserrat) подключаются на стороне сайта.
+-->
+
+<div class="wr-garland-block">
+  <style>
+    .wr-garland-block {
+      --wr-accent: #A8D8EA;
+      --wr-accent-2: #7FB5D4;
+      --wr-accent-3: #4A90B8;
+      --wr-ink: #2C5F7C;
+      --wr-ink-strong: #1F4A63;
+      --wr-border-soft: #D6ECF7;
+      --wr-warm: #F5C6A5;
+      --wr-green: #7BC47F;
+      --wr-red: #E57373;
+      --wr-gold: #F2C94C;
+
+      position: relative;
+      font-family: 'Montserrat', sans-serif;
+      padding: 20px 16px 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168,216,234,0.25), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(240,248,253,0.4) 100%);
+      border: 1px solid var(--wr-border-soft);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    /* Заголовок */
+    .wr-garland-block .wr-gb-title {
+      text-align: center;
+      font-family: 'Comfortaa', cursive;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--wr-accent-2);
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+
+    /* Провод + гирлянда */
+    .wr-garland-block .wr-gb-wire {
+      position: relative;
+      margin: 0 0 8px;
+      padding: 18px 8px 6px;
+    }
+
+    .wr-garland-block .wr-gb-wire::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 4%;
+      right: 4%;
+      height: 8px;
+      border-top: 2px dashed #9FC9DD;
+      border-radius: 50%;
+      transform: translateY(6px);
+      opacity: 0.7;
+    }
+
+    .wr-garland-block .wr-gb-bulbs {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Лампочка */
+    .wr-garland-block .wr-bulb {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wr-garland-block .wr-bulb:hover { transform: translateY(-2px) scale(1.1); }
+    .wr-garland-block .wr-bulb:focus-visible {
+      outline: 2px solid var(--wr-accent-3);
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+
+    /* Сама лампочка (шарик) */
+    .wr-garland-block .wr-bulb::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, var(--wr-bulb-color, #A8D8EA) 55%, var(--wr-bulb-color, #A8D8EA) 100%);
+      box-shadow:
+        inset 0 -3px 6px rgba(0,0,0,0.08),
+        0 0 0 2px rgba(255,255,255,0.6),
+        0 2px 6px rgba(74,144,184,0.15);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Патрон/ниточка сверху */
+    .wr-garland-block .wr-bulb::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #9FC9DD;
+      transform: translateX(-50%);
+      border-radius: 1px;
+      opacity: 0.7;
+    }
+
+    .wr-garland-block .wr-bulb[data-color="blue"]   { --wr-bulb-color: #7FB5D4; }
+    .wr-garland-block .wr-bulb[data-color="warm"]   { --wr-bulb-color: #F5C6A5; }
+    .wr-garland-block .wr-bulb[data-color="green"]  { --wr-bulb-color: #7BC47F; }
+    .wr-garland-block .wr-bulb[data-color="red"]    { --wr-bulb-color: #E57373; }
+    .wr-garland-block .wr-bulb[data-color="gold"]   { --wr-bulb-color: #F2C94C; }
+    .wr-garland-block .wr-bulb[data-color="violet"] { --wr-bulb-color: #B39DDB; }
+
+    /* Активная/включённая лампочка */
+    .wr-garland-block .wr-bulb.is-active::before {
+      box-shadow:
+        inset 0 -3px 6px rgba(0,0,0,0.08),
+        0 0 0 3px rgba(255,255,255,0.85),
+        0 0 14px 4px var(--wr-bulb-color, #A8D8EA),
+        0 0 28px 8px rgba(168,216,234,0.55);
+      transform: scale(1.08);
+    }
+    .wr-garland-block .wr-bulb.is-active {
+      animation: wr-bulb-pulse 2s ease-in-out infinite;
+    }
+    @keyframes wr-bulb-pulse {
+      0%, 100% { filter: brightness(1); }
+      50%      { filter: brightness(1.15); }
+    }
+
+    /* Панель с загадкой */
+    .wr-garland-block .wr-gb-panel {
+      position: relative;
+      min-height: 120px;
+      margin: 18px 0 0;
+      padding: 22px 22px 22px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(232,244,253,0.85) 100%);
+      border: 1.5px dashed var(--wr-accent);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 4px 18px rgba(168,216,234,0.15);
+      text-align: center;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .wr-garland-block .wr-gb-panel::before {
+      content: "❄";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--wr-accent-2);
+      border-radius: 50%;
+      border: 1px solid var(--wr-border-soft);
+      font-size: 13px;
+      box-shadow: 0 2px 6px rgba(168,216,234,0.3);
+    }
+
+    .wr-garland-block .wr-gb-hint {
+      font-size: 14px;
+      color: var(--wr-accent-2);
+      font-style: italic;
+      margin: 0;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .wr-garland-block .wr-gb-number {
+      display: block;
+      font-family: 'Comfortaa', cursive;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--wr-accent-2);
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .wr-garland-block .wr-gb-text {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--wr-ink-strong);
+      font-weight: 500;
+      margin: 0;
+      animation: wr-fade-in 0.35s ease;
+    }
+    @keyframes wr-fade-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .wr-garland-block .wr-gb-text[hidden] { display: none; }
+
+    /* Мобильная адаптация */
+    @media (max-width: 480px) {
+      .wr-garland-block { padding: 16px 10px 20px; border-radius: 18px; }
+      .wr-garland-block .wr-gb-bulbs { gap: 8px 10px; }
+      .wr-garland-block .wr-bulb { width: 26px; height: 26px; }
+      .wr-garland-block .wr-gb-panel { padding: 18px 14px; min-height: 110px; }
+      .wr-garland-block .wr-gb-text { font-size: 16px; }
+    }
+  </style>
+
+  <p class="wr-gb-title">✦ 37 стихуёв ✦</p>
+
+  <div class="wr-gb-wire">
+    <ul class="wr-gb-bulbs" id="wrGbBulbs">
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="1"  aria-label="Загадка 1"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="2"  aria-label="Загадка 2"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="3"  aria-label="Загадка 3"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="4"  aria-label="Загадка 4"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="5"  aria-label="Загадка 5"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="6"  aria-label="Загадка 6"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="7"  aria-label="Загадка 7"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="8"  aria-label="Загадка 8"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="9"  aria-label="Загадка 9"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="10" aria-label="Загадка 10"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="11" aria-label="Загадка 11"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="12" aria-label="Загадка 12"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="13" aria-label="Загадка 13"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="14" aria-label="Загадка 14"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="15" aria-label="Загадка 15"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="16" aria-label="Загадка 16"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="17" aria-label="Загадка 17"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="18" aria-label="Загадка 18"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="19" aria-label="Загадка 19"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="20" aria-label="Загадка 20"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="21" aria-label="Загадка 21"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="22" aria-label="Загадка 22"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="23" aria-label="Загадка 23"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="24" aria-label="Загадка 24"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="25" aria-label="Загадка 25"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="26" aria-label="Загадка 26"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="27" aria-label="Загадка 27"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="28" aria-label="Загадка 28"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="29" aria-label="Загадка 29"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="30" aria-label="Загадка 30"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="31" aria-label="Загадка 31"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="warm"   data-index="32" aria-label="Загадка 32"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="green"  data-index="33" aria-label="Загадка 33"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="red"    data-index="34" aria-label="Загадка 34"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="gold"   data-index="35" aria-label="Загадка 35"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="violet" data-index="36" aria-label="Загадка 36"></button></li>
+      <li><button type="button" class="wr-bulb" data-color="blue"   data-index="37" aria-label="Загадка 37"></button></li>
+    </ul>
+  </div>
+
+  <div class="wr-gb-panel" id="wrGbPanel" aria-live="polite">
+    <p class="wr-gb-hint" id="wrGbHint">Нажми на лампочку — и здесь появится загадка</p>
+    <span class="wr-gb-number" id="wrGbNumber" hidden></span>
+    <p class="wr-gb-text" id="wrGbText" hidden></p>
+  </div>
+
+  <script>
+    (function () {
+      var RIDDLES = [
+        "Колобково-африканский новогодний витамин",
+        "Одну нарядили, из другой дома полка",
+        "Мерцает огнями большая веранда",
+        "В темноте не видно негра, а в НЕМ потерян белый человек",
+        "Морковь с картошкой обожает, но ненавидит пуховик",
+        "Дед мороз без нее сто пудов дал бы дуба",
+        "На балконе круглый год подпирают банки",
+        "В шубке, с «папиком», на шпильках молодая дурочка",
+        "Обещали снег и вьюгу, в этот раз правдив прогноз",
+        "Висит стеклянный, преломляя солнце, порою кажется, что в комнате пожар",
+        "Свети, мигай, забудь на ночь про провода",
+        "Под елкой в мешке, в детском саде Бавлов, окружён хороводом татарок",
+        "Вместо свёклы — редька, не шуба — а халат",
+        "Вспышка слева, вспышка справа, красота, хлопок, уют",
+        "Здесь спектакль с волками и Бабой Ягой диссонанс разжигают мой внутренний",
+        "Посох дед потерял, не колдует теперь. Без НЕГО в новый год будет худо",
+        "Конфетти покрывают весь дом. Страдают даже кровать и подушка",
+        "Не берет ни стакан, ни бутылка. Ни французское и ни испанское.",
+        "За ним первый тост в новогодний момент",
+        "Не шест, не кий. Причем тут рюмка на дорогу на подносах?",
+        "у кого с собой картон, у кого от ставней створка",
+        "Здесь зимой был лед с разметкой, летом — сквозь асфальт росток",
+        "Смертоносная стрела — серебряная пулька",
+        "Затянула я шнурочки, в сторис вижу огоньки",
+        "На горбу тащу на гору, будут скоро грыжи",
+        "Облизнул солёный пень",
+        "За ночь под окошком вырос белый гроб",
+        "В новой модненькой обувке выхожу из сталинки",
+        "Теплые, как шанежки",
+        "Когда в санях — он этой частью заслоняет города",
+        "Чуть вяжет хвостик и сластит корма",
+        "Его зимой не надевает дварф",
+        "Монолыжа снежный сорт",
+        "Если неправильно надеть, то прикрывают пятки",
+        "Снаряд мне бросил в голову дружок",
+        "В морозы моя дорогая служанка",
+        "Зимой короткие, как на ногтях кутикулы"
+      ];
+
+      function initGarland(root) {
+        if (root.dataset.wrGbInit) return;
+        root.dataset.wrGbInit = "1";
+
+        var bulbs  = root.querySelectorAll(".wr-bulb");
+        var hint   = root.querySelector("#wrGbHint");
+        var numEl  = root.querySelector("#wrGbNumber");
+        var textEl = root.querySelector("#wrGbText");
+        var panel  = root.querySelector("#wrGbPanel");
+
+        bulbs.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = parseInt(btn.dataset.index, 10) - 1;
+            var text = RIDDLES[idx];
+            if (!text) return;
+
+            bulbs.forEach(function (b) { b.classList.remove("is-active"); });
+            btn.classList.add("is-active");
+
+            if (hint) hint.hidden = true;
+            if (numEl) {
+              numEl.hidden = false;
+              numEl.textContent = "Загадка № " + (idx + 1);
+            }
+            if (textEl) {
+              textEl.hidden = false;
+              // перезапуск анимации
+              textEl.style.animation = "none";
+              void textEl.offsetWidth;
+              textEl.style.animation = "";
+              textEl.textContent = text;
+            }
+            if (panel) {
+              panel.style.borderColor = getComputedStyle(btn).getPropertyValue("--wr-bulb-color") || "#A8D8EA";
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll(".wr-garland-block").forEach(initGarland);
+      if (window.MutationObserver) {
+        new MutationObserver(function (muts) {
+          muts.forEach(function (m) {
+            m.addedNodes.forEach(function (n) {
+              if (n.nodeType !== 1) return;
+              if (n.matches && n.matches(".wr-garland-block")) initGarland(n);
+              if (n.querySelectorAll) n.querySelectorAll(".wr-garland-block").forEach(initGarland);
+            });
+          });
+        }).observe(document.body, { childList: true, subtree: true });
+      }
+    })();
+  </script>
+</div>
